@@ -48,26 +48,12 @@ target_link_libraries(node_b "${cpp_typesupport_target}")
 add_executable(turtle src/turtle.cpp)
 ament_target_dependencies(turtle rclcpp geometry_msgs)
 
-add_executable(turtle_follower src/turtle_follower.cpp)
-ament_target_dependencies(
-    turtle_follower
-    rclcpp
-    turtlesim
-    tf2
-    tf2_ros
-)
-
-add_executable(turtle_tf_publisher src/turtle_tf_publisher.cpp)
-ament_target_dependencies(turtle_tf_publisher rclcpp tf2_ros geometry_msgs)
-
 install(TARGETS 
     talker
     listener
     node_a
     node_b
     turtle
-    turtle_tf_publisher
-    turtle_follower
     DESTINATION lib/${PROJECT_NAME}
 )
 
